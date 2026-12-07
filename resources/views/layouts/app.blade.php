@@ -27,7 +27,7 @@
         <flux:separator variant="subtle" class="mt-7" />
 
         <footer class="flex justify-center py-6">
-            <flux:text>&copy; {{ date('Y') }} JL Pile. All rights reserved.</flux:text>
+            <flux:text>&copy; {{ date('Y') }} {{ \App\Models\PersonalInfo::current()->name }}. All rights reserved.</flux:text>
         </footer>
 
          @persist('toast')

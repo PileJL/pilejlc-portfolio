@@ -2,13 +2,24 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Model;
+use App\Models\Concerns\Sortable;
 use Illuminate\Database\Eloquent\Attributes\Guarded;
+use Illuminate\Database\Eloquent\Model;
 
 #[Guarded(['id'])]
 class TechStack extends Model
 {
-    /** @use HasFactory<\Database\Factories\TechStackFactory> */
-    use HasFactory;
+    use Sortable;
+
+    /** Category key => display label, in display order. */
+    public const CATEGORIES = [
+        'main' => 'Main',
+        'others' => 'Others',
+        'tools' => 'Tools',
+    ];
+
+    public function sortGroupColumn(): ?string
+    {
+        return 'category';
+    }
 }

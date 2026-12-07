@@ -16,9 +16,10 @@ return new class extends Migration
             $table->string('job_title');
             $table->string('time_rendered');
             $table->string('company_name');
-            $table->string('employment_type');
+            $table->string('employment_type')->nullable();
             $table->string('company_website')->nullable();
             $table->text('description')->nullable();
+            $table->unsignedInteger('sort_order')->default(0);
             $table->timestamps();
         });
     }

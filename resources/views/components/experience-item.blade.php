@@ -1,7 +1,7 @@
 @props([
     'title' => null,
     'company' => null,
-    'companyLink' => '#',
+    'companyLink' => null,
     'date' => null,
     'employmentType' => null
 ])
@@ -11,11 +11,15 @@
     <div>
         {{-- title --}}
         <flux:heading level="3" class="text-sm! font-semibold! text-nowrap">{{ $title }}</flux:heading>
-        
+
         <div class="flex gap-1 items-center">
-            {{-- company --}}
+            {{-- company (linked only when a website is set) --}}
             <flux:text class="text-xs">
-                <flux:link href="{{ $companyLink }}" target="_blank" variant="subtle">{{ $company }}</flux:link>
+                @if ($companyLink)
+                    <flux:link href="{{ $companyLink }}" target="_blank" variant="subtle">{{ $company }}</flux:link>
+                @else
+                    {{ $company }}
+                @endif
             </flux:text>
             {{-- employment type --}}
             @if ($employmentType)

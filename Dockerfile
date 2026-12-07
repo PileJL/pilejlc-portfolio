@@ -14,7 +14,11 @@ RUN apt-get update && apt-get install -y \
     npm
 
 # PHP extensions
-RUN docker-php-ext-install pdo_mysql mbstring exif pcntl bcmath gd
+# pdo_pgsql for the Neon (Vercel) Postgres database; pdo_mysql kept in case of switching back
+RUN docker-php-ext-install pdo_pgsql pdo_mysql exif pcntl bcmath gd
+
+# Allow image uploads up to 10 MB (PHP defaults to 2 MB, which silently drops larger files)
+RUN printf "upload_max_filesize=12M\npost_max_size=16M\n" > /usr/local/etc/php/conf.d/uploads.ini
 
 # Install Composer
 COPY --from=composer:latest /usr/bin/composer /usr/bin/composer

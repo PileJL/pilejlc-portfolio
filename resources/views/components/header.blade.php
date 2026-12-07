@@ -31,6 +31,8 @@
             <flux:heading level="2" class="text-sm! font-bold">{{ $personalInfo->job_title ?? '-' }}</flux:heading>
         </div>
         {{-- send email button --}}
-        <flux:button href="mailto:pilejlc@gmail.com" variant="primary" class="w-full sm:w-46">Send Email</flux:button>
+        @if ($personalInfo?->email)
+            <flux:button href="mailto:{{ $personalInfo->email }}" variant="primary" class="w-full sm:w-46">Send Email</flux:button>
+        @endif
     </div>
 </div>

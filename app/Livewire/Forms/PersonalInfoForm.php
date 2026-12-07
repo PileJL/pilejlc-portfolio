@@ -4,58 +4,56 @@ namespace App\Livewire\Forms;
 
 use App\Models\PersonalInfo;
 use Exception;
+use Flux\Flux;
 use Livewire\Attributes\Validate;
 use Livewire\Form;
-use Flux\Flux;
 
 class PersonalInfoForm extends Form
 {
+    /** Fields that autosave when changed. */
+    public const FIELDS = ['name', 'email', 'location', 'job_title', 'about'];
+
     public ?PersonalInfo $personalInfo = null;
 
-    #[Validate('image|max:10240')]
-    public $display_pic_url;
-    public ?string $display_pic_public_id = null;
-
     #[Validate('required|string|max:255')]
-    public ?string $name;
+    public ?string $name = null;
 
-    #[Validate('required|string|max:255')]
-    public ?string $location;
+    #[Validate('nullable|email|max:255')]
+    public ?string $email = null;
 
-    #[Validate('required|string|max:255')]
-    public ?string $job_title;
+    #[Validate('nullable|string|max:255')]
+    public ?string $location = null;
 
-    #[Validate('required|string')]
-    public ?string $about;
+    #[Validate('nullable|string|max:255')]
+    public ?string $job_title = null;
 
-    public function setPersonalInfo(?PersonalInfo $personalInfo)
+    #[Validate('nullable|string')]
+    public ?string $about = null;
+
+    public function setPersonalInfo(PersonalInfo $personalInfo): void
     {
         $this->personalInfo = $personalInfo;
-        $this->display_pic_url = $personalInfo?->display_pic_url;
-        $this->display_pic_public_id = $personalInfo?->display_pic_public_id;
-        $this->name = $personalInfo?->name;
-        $this->location = $personalInfo?->location;
-        $this->job_title = $personalInfo?->job_title;
-        $this->about = $personalInfo?->about;
+        $this->fill($personalInfo->only(self::FIELDS));
     }
 
-    public function update(string $property, mixed $value)
+    /**
+     * Validate and save a single changed field. $property is the full Livewire
+     * property name, e.g. "personalInfoForm.name".
+     */
+    public function update(string $property, mixed $value): void
     {
+        $field = str_replace($this->getPropertyName().'.', '', $property);
+
+        if (! in_array($field, self::FIELDS, true)) {
+            return;
+        }
+
+        $this->validateOnly($field);
+
         try {
-            // remove the "personalInfoForm." from the property name
-            $property = str_replace('personalInfoForm.', '', $property);
-            // if personalInfo exists, update. Else, create
-            if ($this->personalInfo) {
-                $this->personalInfo->update([$property => ($value === '') ? null : $value]);
-            }
-            else {
-                $this->personalInfo = $this->personalInfo = PersonalInfo::create([$property => $value]);
-            }
-            // refresh data and show toast message
-            $this->personalInfo->refresh();
-            Flux::toast('Your changes have been saved.', variant: 'success', duration: 1000); 
-        } 
-        catch (Exception $e) {
+            $this->personalInfo->update([$field => $value === '' ? null : $value]);
+            Flux::toast('Your changes have been saved.', variant: 'success', duration: 1000);
+        } catch (Exception $e) {
             Flux::toast(heading: 'Failed to save changes.', text: $e->getMessage(), variant: 'danger', duration: 4000);
         }
     }

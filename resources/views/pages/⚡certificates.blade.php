@@ -1,10 +1,16 @@
 <?php
 
+use App\Models\Certificate;
+use Livewire\Attributes\Computed;
 use Livewire\Component;
 
 new class extends Component
 {
-    //
+    #[Computed]
+    public function certificates()
+    {
+        return Certificate::ordered()->get();
+    }
 };
 ?>
 
@@ -21,22 +27,10 @@ new class extends Component
 
     {{-- certificate list --}}
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-        @foreach (config('app.certificates') as $index => $certificate)
-            <div>
-                {{-- card --}}
-                <flux:card size="sm" class="text-sm py-2 px-3 hover:bg-accent/5">
-                    <flux:modal.trigger name="{{ 'view-cert' . $index  }}">
-                        {{-- cert name --}}
-                        <flux:heading level="3" class="text-sm! font-semibold!">{{ $certificate[0] }}</flux:heading>
-                        {{-- company --}}
-                        <flux:text class="text-xs">{{ $certificate[1] }}</flux:text>
-                    </flux:modal.trigger>
-                </flux:card>
-                {{-- modal --}}
-                <flux:modal variant="bare" name="{{ 'view-cert' . $index  }}" class="w-full sm:p-4 sm:max-w-4xl" :closable="false">
-                    <img src="{{ asset("$certificate[2]") }}" alt="Certificate" class="w-full h-auto rounded-sm">
-                </flux:modal>
-            </div>
-        @endforeach
+        @forelse ($this->certificates as $certificate)
+            <x-certificate-card :certificate="$certificate" wire:key="certificate-{{ $certificate->id }}" />
+        @empty
+            <flux:text>No certificates yet.</flux:text>
+        @endforelse
     </div>
 </div>

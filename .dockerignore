@@ -7,3 +7,5 @@ vendor
 DockerFile
 docker-compose.yml
 README.md
+public/hot
+public/storage

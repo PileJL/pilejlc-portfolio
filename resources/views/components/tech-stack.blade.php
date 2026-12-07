@@ -1,3 +1,5 @@
+@props(['stack'])
+
 <div class="space-y-1.5 rounded-md border border-accent/5 px-5 py-3">
     {{-- header --}}
     <div class="flex justify-between items-center">
@@ -11,9 +13,11 @@
     <div class="space-y-4">
         {{-- main stack --}}
         <div class="flex flex-wrap gap-2">
-            @foreach (config('app.tech_stack_main') as $tech)
-                <flux:card size="sm" class="text-sm py-0.5 px-3.5">{{ $tech }}</flux:card>
-            @endforeach
+            @forelse ($stack as $tech)
+                <flux:card size="sm" class="text-sm py-0.5 px-3.5">{{ $tech->name }}</flux:card>
+            @empty
+                <flux:text>-</flux:text>
+            @endforelse
         </div>
     </div>
 </div>

@@ -1,10 +1,16 @@
 <?php
 
+use App\Models\TechStack;
+use Livewire\Attributes\Computed;
 use Livewire\Component;
 
 new class extends Component
 {
-    //
+    #[Computed]
+    public function stacks()
+    {
+        return TechStack::ordered()->get()->groupBy('category');
+    }
 };
 ?>
 
@@ -19,16 +25,11 @@ new class extends Component
         <flux:heading class="font-black! text-xl!" level="2">Tech Stack</flux:heading>
     </div>
 
-    {{-- main stack --}}
-    <flux:card>
-        <x-stack-category-list stackName="Main" :stack="config('app.tech_stack_main')"/>
-    </flux:card>
-    {{-- other stack --}}
-    <flux:card>
-        <x-stack-category-list stackName="Others" :stack="config('app.tech_stack_others')"/>
-    </flux:card>
-    {{-- tools --}}
-    <flux:card>
-        <x-stack-category-list stackName="Tools" :stack="config('app.tech_stack_tools')"/>
-    </flux:card>
+    @foreach (\App\Models\TechStack::CATEGORIES as $key => $label)
+        @if ($this->stacks->has($key))
+            <flux:card>
+                <x-stack-category-list :stackName="$label" :stack="$this->stacks->get($key)->pluck('name')"/>
+            </flux:card>
+        @endif
+    @endforeach
 </div>

@@ -122,46 +122,4 @@ return [
         'driver' => env('APP_MAINTENANCE_DRIVER', 'file'),
         'store' => env('APP_MAINTENANCE_STORE', 'database'),
     ],
-
-    'about' => 'I am a software engineer dedicated to building high-quality web and mobile application solutions. Alongside my professional web development career, I have been freelancing since 2022, specializing in mobile development and custom robotics projects. I graduated from Camarines Norte State College with a Bachelor of Science in Information Technology.',
-
-    'experiences' => [
-        ['Internal Developer', 'Full-time', 'Octagon Express Group', 'https://octagonexpress.co/', 'Jan 2026 - Present'],
-        ['Software Engineer', 'Full-time', 'Filzof Innovations', 'https://www.filzofinnovations.com/', 'Aug 2025 - Nov 2025'],
-        ['BS Information Technology', '', 'Camarines Norte State College', 'https://cnsc.edu.ph/UCN/', '2021 - 2025'],
-        ['Software Developer', 'Internship', 'Upward Solutions Inc.', 'https://www.facebook.com/AiUpwardSolutions', 'Feb 2025 - May 2025'],
-        ['Lead Technologist', 'Part-time', 'Upward Solutions Inc.', 'https://www.facebook.com/AiUpwardSolutions', 'Apr 2024 - Dec 2024'],   
-    ],
-    
-    'tech_stack_main' => ['Laravel', 'Livewire', 'Tailwind CSS', 'Alpine.js', 'PHP', 'MySQL', 'Redis', 'Git', 'GitLab / GitHub'],
-
-    'tech_stack_others' => ['Python', 'Java', 'Firebase', 'C++', 'Node.js', 'Next.js', 'JavaScript / TypeScript', 'React', 'couchDB', 'VB.NET', 'Docker'],
-
-    'tech_stack_tools' => ['VS Code', 'Postman', 'Visual Studio IDE', 'Android Studio', 'Arduino IDE', 'Trello', 'JIRA',  'Figma', 'Docker Hub / Desktop' ],
-
-    'recent_projects' => [
-        ['FitGate', 'CNSC BPEd Assessment Results Portal', 'https://fitgate.onrender.com/'],
-        ['BeatQuest', 'Interactive e-learning 2D Game for MAPEH 5', 'https://1drv.ms/u/c/5c760605806e7973/IQBzeW6ABQZ2IIBcvAAAAAAAAV10-FBj9Ksibw35gCNVfYk?e=smNSv1'],
-    ],
-
-    'certificates' => [
-        ['Mega Web Development Course', 'Udemy', 'certificates/mega_web_dev.jpg'],
-        ['Google AI Essentials', 'Google', 'certificates/google_AI_essentials.png'],
-        ['Problem Solving (Basic)', 'HackerRank', 'certificates/problem_solving_basic.png'],
-        ['HTML, JavaScript, & Bootstrap Course', 'Udemy', 'certificates/html,js,bootstrap.png'],
-        ['Advancing the Academe with AWS', 'VST ECS Phils., Inc', 'certificates/VSTECS_AWS.png'],
-        ['CNSC Techno Programming Award', 'Camarines Norte State College', 'certificates/techno_programming.png'],
-        ['AppCon 2023', 'OTis Japan Inc.', 'certificates/appcon2023.png'],
-        ['Academic Distinction Award', 'Camarines Norte State College', 'certificates/acad_dist.png'],
-        ['Best Capstone Award', 'Camarines Norte State College', 'certificates/best_capstone.png'],
-        ['Certificate of Internship', 'Upward Solutions Inc.', 'certificates/internship.png'],
-        ['Bicol IT Students Congress 2024', 'CODiTE', 'certificates/bitscon.png'],
-    ],
-
-    'socials' => [
-        ['LinkedIn', 'icons.linkedin', 'https://www.linkedin.com/in/pilejlc/'],
-        ['GitHub', 'icons.github', 'https://github.com/PileJL'],
-        ['TikTok', 'icons.tiktok', 'https://www.tiktok.com/@jlpile'],
-        ['Instagram', 'icons.instagram', 'https://www.instagram.com/jlpile/'],
-    ]
 ];
