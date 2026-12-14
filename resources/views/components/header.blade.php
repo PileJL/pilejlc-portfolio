@@ -1,11 +1,12 @@
 @props(['personalInfo'])
 
+{{-- on phones the picture stretches to match the text column (top of name to bottom of button); fixed size from sm up --}}
 <div class="flex gap-4">
     {{-- left side -> image --}}
     @if($personalInfo?->display_pic_url)
-        <flux:avatar class="size-28 sm:size-36 shrink-0" src="{{ $personalInfo->display_pic_url }}" />
+        <flux:avatar class="w-28 h-auto self-stretch sm:size-36 shrink-0" src="{{ $personalInfo->display_pic_url }}" />
     @else
-        <flux:card class="size-28 sm:size-36 shrink-0 text-center shadow-sm items-center flex justify-center">
+        <flux:card class="w-28 h-auto self-stretch sm:size-36 shrink-0 text-center shadow-sm items-center flex justify-center">
             <flux:text class="text-xs text-accent-content/40">Display Picture</flux:text>
         </flux:card>
     @endif
@@ -18,7 +19,7 @@
             {{-- name and theme selection--}}
             <div class="flex gap-1 items-center sm:justify-between">
                 {{-- name --}}
-                <flux:heading class="font-black! text-xl! sm:text-2xl!" level="1">{{ $personalInfo->name ?? '-' }}</flux:heading>
+                <flux:heading class="font-black! text-xl! sm:text-2xl! leading-tight!" level="1">{{ $personalInfo->name ?? '-' }}</flux:heading>
                 {{-- theme selection --}}
                 <x-theme-selection-dropdown/>
                 <x-theme-selection-radio-group/>

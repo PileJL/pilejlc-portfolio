@@ -1,4 +1,5 @@
-<flux:dropdown class="block sm:hidden" x-data align="end">
+{{-- -my-2 keeps the 40px button from making the name row taller than the name --}}
+<flux:dropdown class="block sm:hidden -my-2" x-data align="end">
     <flux:button variant="subtle" square class="group" aria-label="Preferred color scheme">
         <flux:icon.sun x-show="$flux.appearance === 'light'" variant="mini" class="text-zinc-500 dark:text-white" />
         <flux:icon.moon x-show="$flux.appearance === 'dark'" variant="mini" class="text-zinc-500 dark:text-white" />
