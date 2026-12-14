@@ -7,6 +7,7 @@ use App\Models\Project;
 use App\Models\SocialLink;
 use App\Models\TechStack;
 use App\Models\User;
+use App\Support\Media;
 use Database\Seeders\PortfolioSeeder;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
@@ -236,4 +237,46 @@ test('projects and social links can be managed', function () {
 
     Livewire::test('edit.social-links')->call('delete', $social->id);
     expect(SocialLink::count())->toBe(0);
+});
+
+test('uploaded images are served through the media route without a session', function () {
+    Storage::disk('public')->put('certificates/abc123.png', 'png-bytes');
+    $certificate = Certificate::create(['name' => 'Cert', 'platform' => 'X', 'image_path' => 'certificates/abc123.png']);
+
+    expect($certificate->image_url)->toBe(route('media', ['path' => 'certificates/abc123.png']));
+
+    $response = $this->get($certificate->image_url)->assertOk()
+        ->assertHeader('Content-Type', 'image/png')
+        ->assertHeaderMissing('Set-Cookie');
+    expect($response->streamedContent())->toBe('png-bytes');
+    expect($response->headers->get('Cache-Control'))->toContain('immutable');
+
+    $this->get('/media/certificates/missing.png')->assertNotFound();
+    $this->get('/media/other/abc123.png')->assertNotFound();
+    $this->get('/media/certificates/..%2F.env')->assertNotFound();
+});
+
+test('uploads are shrunk and converted to webp, keeping transparency', function () {
+    Livewire::test('inputs.display-picture')->set('photo', UploadedFile::fake()->image('big.jpg', 3000, 2000));
+
+    $path = PersonalInfo::current()->display_pic_path;
+    expect($path)->toStartWith('display-pictures/')->toEndWith('.webp');
+    [$width, $height, $type] = getimagesizefromstring(Storage::disk('public')->get($path));
+    expect([$width, $height, $type])->toBe([800, 533, IMAGETYPE_WEBP]);
+
+    // A transparent PNG stays transparent.
+    $png = imagecreatetruecolor(100, 100);
+    imagesavealpha($png, true);
+    imagefill($png, 0, 0, imagecolorallocatealpha($png, 0, 0, 0, 127));
+    $file = UploadedFile::fake()->createWithContent('logo.png', (function () use ($png) {
+        ob_start();
+        imagepng($png);
+
+        return ob_get_clean();
+    })());
+
+    $stored = Media::store($file, 'certificates');
+    $image = imagecreatefromstring(Storage::disk('public')->get($stored));
+    expect(imagesx($image))->toBe(100)
+        ->and((imagecolorat($image, 50, 50) >> 24) & 0x7F)->toBe(127);
 });
